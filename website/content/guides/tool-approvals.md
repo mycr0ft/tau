@@ -69,11 +69,10 @@ session, and can never be saved as rules:
 Plain fetches (`curl https://…` with no upload) and pushes (`git push`) are
 the ordinary ask-and-optionally-remember kind.
 
-{{% tip title="Why sensitive calls have no \"save\" option" %}}
-A saved rule is permanent permission. These call classes sign, export, or
-upload — the three things a prompt-injection chain most wants to do — so a
-stale allow-all rule must never be able to cover them.
-{{% /tip %}}
+> [!TIP] Why sensitive calls have no "save" option
+> A saved rule is permanent permission. These call classes sign, export, or
+> upload — the three things a prompt-injection chain most wants to do — so a
+> stale allow-all rule must never be able to cover them.
 
 ## 4. Save a rule (and un-save it)
 
@@ -157,13 +156,12 @@ per-field: `tau --profile cui --jail ~/other-tree` re-points the jail for
 that run, and switching profiles mid-session applies the new profile's jail
 to the live gate while keeping your run-only overrides.
 
-{{% tip title="Container mode" %}}
-For accredited or CUI environments, run Tau inside a container whose mounts
-mirror the jail's paths and whose network policy does the egress control.
-The gate is the asking/audit layer inside that boundary; the boundary is what
-enforces. Keep the container's `TAU_HOME` separate from your workstation's so
-decisions made under different rules never share one store.
-{{% /tip %}}
+> [!TIP] Container mode
+> For accredited or CUI environments, run Tau inside a container whose mounts
+> mirror the jail's paths and whose network policy does the egress control.
+> The gate is the asking/audit layer inside that boundary; the boundary is what
+> enforces. Keep the container's `TAU_HOME` separate from your workstation's so
+> decisions made under different rules never share one store.
 
 ## 7. Kernel-enforced mode
 
