@@ -153,7 +153,10 @@ async def test_requester_decides_interactively(tmp_path: Path) -> None:
     assert seen[0].tool == "bash"
     assert seen[0].choices == ("allow-once", "deny-once")  # sensitive: no persistence
     ends = _tool_ends(events, "bash")
-    assert ends and not ends[0].is_error
+    # `gpg --card-status` exits non-zero on a host without a smartcard daemon, and
+    # upstream now reports a non-zero exit as a tool error. The claim here is that
+    # allow-once let the call run, so assert the command executed, not its exit status.
+    assert ends and ends[0].result.details["command"] == "gpg --card-status"
 
 
 @pytest.mark.anyio

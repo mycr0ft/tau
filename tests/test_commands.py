@@ -128,6 +128,7 @@ def test_registered_commands_are_pi_aligned(tmp_path: Path) -> None:
         "approvals",
         "compact",
         "export",
+        "extensions",
         "hotkeys",
         "learn",
         "local",
